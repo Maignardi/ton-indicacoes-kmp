@@ -12,8 +12,6 @@ import br.com.maignardi.indicacoes.platform.LocaleFormatter
 import br.com.maignardi.indicacoes.platform.createLocaleFormatter
 import br.com.maignardi.indicacoes.presentation.detail.ReferralDetailViewModel
 import br.com.maignardi.indicacoes.presentation.referrals.ReferralsViewModel
-import kotlinx.datetime.LocalDate
-import kotlinx.datetime.TimeZone
 import kotlinx.serialization.json.Json
 import org.koin.core.context.startKoin
 import org.koin.core.module.dsl.bind
@@ -23,11 +21,6 @@ import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.KoinAppDeclaration
 import org.koin.dsl.module
 import org.koin.mp.KoinPlatform
-
-data class AppConfig(
-    val referenceDate: LocalDate = LocalDate(2026, 3, 12),
-    val timeZone: TimeZone = TimeZone.of("America/Sao_Paulo"),
-)
 
 val appModule = module {
     single { AppConfig() }
