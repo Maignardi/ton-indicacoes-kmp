@@ -5,10 +5,17 @@ import br.com.maignardi.indicacoes.domain.model.DateRange
 import br.com.maignardi.indicacoes.domain.model.PaymentMethod
 import br.com.maignardi.indicacoes.domain.model.PeriodFilter
 import br.com.maignardi.indicacoes.domain.model.ReferralChannel
+import br.com.maignardi.indicacoes.domain.model.ReferralFilter
 import br.com.maignardi.indicacoes.domain.model.ReferralStatus
 import br.com.maignardi.indicacoes.presentation.theme.TonColors
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.number
+
+val ReferralFilter.hasActiveStatusFilter: Boolean
+    get() = statuses.isNotEmpty()
+
+val ReferralFilter.activeExtraFiltersCount: Int
+    get() = channels.size + paymentMethods.size
 
 fun PeriodFilter.label(): String = when (this) {
     PeriodFilter.CURRENT_MONTH -> "Mês atual"

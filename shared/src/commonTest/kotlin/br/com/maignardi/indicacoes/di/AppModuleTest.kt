@@ -49,8 +49,9 @@ class AppModuleTest : KoinTest {
             modules(appModule)
         }
 
-        assertEquals(TimeZone.of("America/Sao_Paulo"), get<TimeZone>())
-        assertEquals(LocalDate(2026, 3, 12), get<LocalDate>())
+        val config = get<AppConfig>()
+        assertEquals(TimeZone.of("America/Sao_Paulo"), config.timeZone)
+        assertEquals(LocalDate(2026, 3, 12), config.referenceDate)
         assertNotNull(get<LocaleFormatter>())
         assertNotNull(get<Json>())
         assertNotNull(get<StatementsDataSource>())

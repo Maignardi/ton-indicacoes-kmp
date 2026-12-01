@@ -50,7 +50,9 @@ import br.com.maignardi.indicacoes.presentation.components.TonIcons
 import br.com.maignardi.indicacoes.presentation.preview.ComponentPreviews
 import br.com.maignardi.indicacoes.presentation.preview.PreviewFixtures
 import br.com.maignardi.indicacoes.presentation.referrals.HIDDEN_CURRENCY_MASK
+import br.com.maignardi.indicacoes.presentation.referrals.activeExtraFiltersCount
 import br.com.maignardi.indicacoes.presentation.referrals.formatShort
+import br.com.maignardi.indicacoes.presentation.referrals.hasActiveStatusFilter
 import br.com.maignardi.indicacoes.presentation.referrals.label
 import br.com.maignardi.indicacoes.presentation.theme.TonColors
 import br.com.maignardi.indicacoes.presentation.theme.TonTheme

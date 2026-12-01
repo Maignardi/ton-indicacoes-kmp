@@ -25,10 +25,4 @@ data class ReferralFilter(
     val statuses: Set<ReferralStatus> = emptySet(),
     val channels: Set<ReferralChannel> = emptySet(),
     val paymentMethods: Set<PaymentMethod> = emptySet(),
-) {
-    val hasActiveStatusFilter: Boolean
-        get() = statuses.isNotEmpty()
-
-    val activeExtraFiltersCount: Int
-        get() = channels.size + paymentMethods.size
-}
+)

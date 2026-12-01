@@ -8,6 +8,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
+import br.com.maignardi.indicacoes.di.AppConfig
 import br.com.maignardi.indicacoes.platform.LocaleFormatter
 import br.com.maignardi.indicacoes.presentation.detail.ReferralDetailRouteScreen
 import br.com.maignardi.indicacoes.presentation.detail.ReferralDetailViewModel
@@ -16,8 +17,6 @@ import br.com.maignardi.indicacoes.presentation.referrals.ReferralsUiEvent
 import br.com.maignardi.indicacoes.presentation.referrals.ReferralsViewModel
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
-import kotlinx.datetime.LocalDate
-import kotlinx.datetime.TimeZone
 import kotlinx.serialization.Serializable
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
@@ -32,9 +31,8 @@ data class ReferralDetailDestination(val referralId: String)
 @Composable
 fun AppNavHost() {
     val navController = rememberNavController()
+    val appConfig: AppConfig = koinInject()
     val localeFormatter: LocaleFormatter = koinInject()
-    val referenceDate: LocalDate = koinInject()
-    val timeZone: TimeZone = koinInject()
     val referralsViewModel: ReferralsViewModel = koinViewModel()
 
     val navigateToDetail = remember(navController) {
@@ -57,7 +55,7 @@ fun AppNavHost() {
             ReferralsRouteScreen(
                 viewModel = referralsViewModel,
                 localeFormatter = localeFormatter,
-                referenceDate = referenceDate,
+                referenceDate = appConfig.referenceDate,
                 onReferralClick = navigateToDetail,
             )
         }
@@ -87,7 +85,7 @@ fun AppNavHost() {
                 viewModel = detailViewModel,
                 isValuesVisible = isValuesVisible,
                 localeFormatter = localeFormatter,
-                timeZone = timeZone,
+                timeZone = appConfig.timeZone,
                 onBackClick = navigateBack,
                 onToggleValuesVisibility = toggleVisibility,
             )

@@ -20,14 +20,17 @@ import org.koin.core.module.dsl.bind
 import org.koin.core.module.dsl.factoryOf
 import org.koin.core.module.dsl.singleOf
 import org.koin.core.module.dsl.viewModel
-import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.KoinAppDeclaration
 import org.koin.dsl.module
 import org.koin.mp.KoinPlatform
 
+data class AppConfig(
+    val referenceDate: LocalDate = LocalDate(2026, 3, 12),
+    val timeZone: TimeZone = TimeZone.of("America/Sao_Paulo"),
+)
+
 val appModule = module {
-    single<TimeZone> { TimeZone.of("America/Sao_Paulo") }
-    single<LocalDate> { LocalDate(2026, 3, 12) }
+    single { AppConfig() }
     single<LocaleFormatter> { createLocaleFormatter() }
     single<Json> { Json { ignoreUnknownKeys = true } }
 
@@ -39,7 +42,17 @@ val appModule = module {
     factoryOf(::GroupReferralsByDateUseCase)
     factoryOf(::CalculateReferralSummaryUseCase)
 
-    viewModelOf(::ReferralsViewModel)
+    viewModel {
+        val config = get<AppConfig>()
+        ReferralsViewModel(
+            repository = get(),
+            filterReferrals = get(),
+            groupReferralsByDate = get(),
+            calculateSummary = get(),
+            referenceDate = config.referenceDate,
+            timeZone = config.timeZone,
+        )
+    }
     viewModel { (referralId: String) ->
         ReferralDetailViewModel(
             referralId = referralId,
