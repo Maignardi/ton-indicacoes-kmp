@@ -188,13 +188,14 @@ class ReferralsViewModelTest {
         val viewModel = createViewModel(repository)
         advanceUntilIdle()
 
-        assertIs<ReferralsContentState.Error>(viewModel.uiState.value.content)
+        assertEquals(ReferralsContentState.Error, viewModel.uiState.value.content)
         assertEquals(0, viewModel.uiState.value.summary.validCount)
 
         repository.nextResult = Result.success(sampleReferrals)
         viewModel.onEvent(ReferralsUiEvent.Retry)
         advanceUntilIdle()
 
+        assertEquals(listOf(false, true), repository.forceRefreshCalls)
         assertIs<ReferralsContentState.Loaded>(viewModel.uiState.value.content)
         assertEquals(2, viewModel.uiState.value.summary.validCount)
     }
@@ -219,23 +220,6 @@ class ReferralsViewModelTest {
         assertFalse(viewModel.uiState.value.isValuesVisible)
         viewModel.onEvent(ReferralsUiEvent.ToggleValuesVisibility)
         assertTrue(viewModel.uiState.value.isValuesVisible)
-    }
-
-    @Test
-    fun triggersForceRefreshWithoutClearingLoadedContent() = runTest {
-        val repository = FakeReferralRepository(Result.success(sampleReferrals))
-        val viewModel = createViewModel(repository)
-        advanceUntilIdle()
-
-        assertEquals(listOf(false), repository.forceRefreshCalls)
-
-        viewModel.onEvent(ReferralsUiEvent.Refresh)
-        advanceUntilIdle()
-
-        assertEquals(listOf(false, true), repository.forceRefreshCalls)
-        assertFalse(viewModel.uiState.value.isRefreshing)
-        assertIs<ReferralsContentState.Loaded>(viewModel.uiState.value.content)
-        assertEquals(2, viewModel.uiState.value.summary.validCount)
     }
 
     private class FakeReferralRepository(

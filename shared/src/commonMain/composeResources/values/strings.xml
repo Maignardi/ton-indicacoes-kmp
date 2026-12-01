@@ -1,0 +1,4 @@
+<resources>
+    <string name="referrals_load_error">Não foi possível carregar suas indicações. Verifique os dados e tente novamente.</string>
+    <string name="referral_detail_load_error">Não foi possível carregar os detalhes da indicação.</string>
+</resources>

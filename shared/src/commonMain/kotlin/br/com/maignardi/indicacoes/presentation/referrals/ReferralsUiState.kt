@@ -13,7 +13,7 @@ import br.com.maignardi.indicacoes.domain.model.ReferralSummary
 @Immutable
 sealed interface ReferralsContentState {
     data object Loading : ReferralsContentState
-    data class Error(val message: String) : ReferralsContentState
+    data object Error : ReferralsContentState
     data object EmptyDataset : ReferralsContentState
     data object EmptyFilterResult : ReferralsContentState
     data class Loaded(val groups: List<ReferralGroup>) : ReferralsContentState
@@ -25,7 +25,6 @@ data class ReferralsUiState(
     val filter: ReferralFilter = ReferralFilter(),
     val summary: ReferralSummary = ReferralSummary(validCount = 0, validTotalCents = 0L),
     val isValuesVisible: Boolean = true,
-    val isRefreshing: Boolean = false,
 )
 
 sealed interface ReferralsUiEvent {
@@ -40,6 +39,5 @@ sealed interface ReferralsUiEvent {
     data object ClearExtraFilters : ReferralsUiEvent
     data object ClearFilters : ReferralsUiEvent
     data object ToggleValuesVisibility : ReferralsUiEvent
-    data object Refresh : ReferralsUiEvent
     data object Retry : ReferralsUiEvent
 }

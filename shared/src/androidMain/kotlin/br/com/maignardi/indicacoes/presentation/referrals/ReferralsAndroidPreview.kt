@@ -97,7 +97,7 @@ fun ReferralsErrorPreview() {
     TonTheme {
         ReferralsScreen(
             uiState = ReferralsUiState(
-                content = ReferralsContentState.Error("Não foi possível carregar os dados das indicações."),
+                content = ReferralsContentState.Error,
                 summary = ReferralSummary(validCount = 0, validTotalCents = 0L),
             ),
             localeFormatter = createLocaleFormatter(),

@@ -60,7 +60,10 @@ import br.com.maignardi.indicacoes.presentation.referrals.detailHeadline
 import br.com.maignardi.indicacoes.presentation.referrals.label
 import br.com.maignardi.indicacoes.presentation.theme.TonColors
 import br.com.maignardi.indicacoes.presentation.theme.TonTheme
+import br.com.maignardi.indicacoes.resources.Res
+import br.com.maignardi.indicacoes.resources.referral_detail_load_error
 import kotlinx.datetime.TimeZone
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun ReferralDetailRouteScreen(
@@ -146,10 +149,10 @@ fun ReferralDetailScreen(
                     )
                 }
 
-                is ReferralDetailUiState.Error -> {
+                ReferralDetailUiState.Error -> {
                     ReferralsFeedbackState(
                         title = "Erro ao carregar indicação",
-                        description = uiState.message,
+                        description = stringResource(Res.string.referral_detail_load_error),
                         actionLabel = "Tentar novamente",
                         onActionClick = onRetry,
                         testTag = "detail_error",

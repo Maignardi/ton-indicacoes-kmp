@@ -2,6 +2,7 @@ package br.com.maignardi.indicacoes.presentation.referrals
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -14,9 +15,6 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.pulltorefresh.PullToRefreshBox
-import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults
-import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -53,7 +51,10 @@ import br.com.maignardi.indicacoes.presentation.referrals.components.ReferralsTo
 import br.com.maignardi.indicacoes.presentation.referrals.components.StatusFilterSheet
 import br.com.maignardi.indicacoes.presentation.theme.TonColors
 import br.com.maignardi.indicacoes.presentation.theme.TonTheme
+import br.com.maignardi.indicacoes.resources.Res
+import br.com.maignardi.indicacoes.resources.referrals_load_error
 import kotlinx.datetime.LocalDate
+import org.jetbrains.compose.resources.stringResource
 
 private enum class ActiveSheet {
     PERIOD,
@@ -137,24 +138,11 @@ fun ReferralsScreen(
             }
         },
     ) { innerPadding ->
-        val pullToRefreshState = rememberPullToRefreshState()
-        PullToRefreshBox(
-            isRefreshing = uiState.isRefreshing,
-            onRefresh = { onEvent(ReferralsUiEvent.Refresh) },
-            state = pullToRefreshState,
+        Box(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding),
             contentAlignment = Alignment.TopCenter,
-            indicator = {
-                PullToRefreshDefaults.Indicator(
-                    state = pullToRefreshState,
-                    isRefreshing = uiState.isRefreshing,
-                    containerColor = TonColors.Surface,
-                    color = TonColors.GreenBrand,
-                    modifier = Modifier.align(Alignment.TopCenter),
-                )
-            },
         ) {
             LazyColumn(
                 state = listState,
@@ -172,11 +160,11 @@ fun ReferralsScreen(
                         }
                     }
 
-                    is ReferralsContentState.Error -> {
+                    ReferralsContentState.Error -> {
                         item(key = "error", contentType = "feedback") {
                             ReferralsFeedbackState(
                                 title = "Erro ao carregar indicações",
-                                description = content.message,
+                                description = stringResource(Res.string.referrals_load_error),
                                 actionLabel = "Tentar novamente",
                                 onActionClick = { onEvent(ReferralsUiEvent.Retry) },
                                 testTag = "error_state",
@@ -425,7 +413,7 @@ private fun ReferralsScreenErrorPreview() {
     TonTheme {
         ReferralsScreen(
             uiState = ReferralsUiState(
-                content = ReferralsContentState.Error("Não foi possível carregar os dados das indicações."),
+                content = ReferralsContentState.Error,
                 summary = ReferralSummary(validCount = 0, validTotalCents = 0L),
             ),
             localeFormatter = createLocaleFormatter(),

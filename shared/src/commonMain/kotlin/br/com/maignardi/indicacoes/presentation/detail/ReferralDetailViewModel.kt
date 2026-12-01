@@ -15,7 +15,7 @@ sealed interface ReferralDetailUiState {
     data object Loading : ReferralDetailUiState
     data class Loaded(val referral: Referral) : ReferralDetailUiState
     data object NotFound : ReferralDetailUiState
-    data class Error(val message: String) : ReferralDetailUiState
+    data object Error : ReferralDetailUiState
 }
 
 class ReferralDetailViewModel(
@@ -46,9 +46,7 @@ class ReferralDetailViewModel(
                     }
                 }
                 .onFailure {
-                    _uiState.value = ReferralDetailUiState.Error(
-                        message = "Não foi possível carregar os detalhes da indicação.",
-                    )
+                    _uiState.value = ReferralDetailUiState.Error
                 }
         }
     }

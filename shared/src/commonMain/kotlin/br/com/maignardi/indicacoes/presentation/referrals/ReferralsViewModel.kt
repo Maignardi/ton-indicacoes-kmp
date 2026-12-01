@@ -86,7 +86,6 @@ class ReferralsViewModel(
                 _uiState.update { it.copy(isValuesVisible = !it.isValuesVisible) }
             }
 
-            ReferralsUiEvent.Refresh -> refreshReferrals()
             ReferralsUiEvent.Retry -> loadReferrals(forceRefresh = true)
         }
     }
@@ -108,7 +107,6 @@ class ReferralsViewModel(
             it.copy(
                 content = ReferralsContentState.Loading,
                 summary = ReferralSummary(validCount = 0, validTotalCents = 0L),
-                isRefreshing = false,
             )
         }
 
@@ -124,41 +122,11 @@ class ReferralsViewModel(
                     allReferrals = emptyList()
                     _uiState.update {
                         it.copy(
-                            content = ReferralsContentState.Error(
-                                message = "Não foi possível carregar suas indicações. Verifique os dados e tente novamente.",
-                            ),
+                            content = ReferralsContentState.Error,
                             summary = ReferralSummary(validCount = 0, validTotalCents = 0L),
-                            isRefreshing = false,
                         )
                     }
                 }
-        }
-    }
-
-    private fun refreshReferrals() {
-        if (_uiState.value.isRefreshing) return
-
-        _uiState.update { it.copy(isRefreshing = true) }
-        viewModelScope.launch {
-            repository.getReferrals(forceRefresh = true)
-                .onSuccess { referrals ->
-                    allReferrals = referrals
-                    hasLoadedOnce = true
-                    applyFilter(referrals, _uiState.value.filter)
-                }
-                .onFailure {
-                    if (!hasLoadedOnce) {
-                        _uiState.update {
-                            it.copy(
-                                content = ReferralsContentState.Error(
-                                    message = "Não foi possível carregar suas indicações. Verifique os dados e tente novamente.",
-                                ),
-                                summary = ReferralSummary(validCount = 0, validTotalCents = 0L),
-                            )
-                        }
-                    }
-                }
-            _uiState.update { it.copy(isRefreshing = false) }
         }
     }
 
@@ -187,7 +155,6 @@ class ReferralsViewModel(
                 filter = filter,
                 content = content,
                 summary = summary,
-                isRefreshing = false,
             )
         }
     }

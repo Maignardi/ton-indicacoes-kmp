@@ -74,7 +74,7 @@ class ReferralDetailViewModelTest {
         val viewModel = ReferralDetailViewModel("ind_001", repository)
         advanceUntilIdle()
 
-        assertIs<ReferralDetailUiState.Error>(viewModel.uiState.value)
+        assertEquals(ReferralDetailUiState.Error, viewModel.uiState.value)
 
         repository.result = Result.success(listOf(sampleReferral))
         viewModel.retry()
