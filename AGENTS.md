@@ -12,8 +12,8 @@ App KMP (Android + iOS) com Compose Multiplatform implementando a tela de Indica
   - `domain/usecase`: `FilterReferralsUseCase`, `GroupReferralsByDateUseCase`, `CalculateReferralSummaryUseCase`.
   - `data`: `StatementDto`, `StatementMapper`, `StatementsDataSource`, `ReferralRepositoryImpl` (cache em memória).
   - `platform`: `LocaleFormatter` (`expect`/`actual` Android e iOS).
-  - `di`: `AppModule` (Koin: `appModule` e `initKoin`).
-  - `presentation`: `theme`, `components`, `referrals`, `detail` e `navigation` (`AppNavHost`).
+  - `di`: `AppModule` (Koin: `AppConfig`, `appModule` e `initKoin`).
+  - `presentation`: `theme`, `components`, `referrals` (`ReferralsViewModel`, `ReferralsScreen`, `ReferralItemCard`, `ReferralsLoadingSkeleton`, `ReferralsFeedbackState`), `detail` e `navigation` (`AppNavHost`).
 
 ## Regras importantes
 1. `domain/` não pode ter imports `androidx.*`.
