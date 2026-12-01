@@ -2,6 +2,12 @@
 
 App em Kotlin Multiplatform (Android e iOS) com Compose Multiplatform para acompanhar indicações e valores a receber, consumindo os dados locais de [`statements.json`](shared/src/commonMain/composeResources/files/statements.json).
 
+## Telas
+
+| Android (Mês atual) | Android (Filtro: Válida) | iOS (Mês atual) |
+| :---: | :---: | :---: |
+| <img src="docs/android.png" width="240" alt="Android - Mês atual" /> | <img src="docs/android-filtered.png" width="240" alt="Android - Filtro Válida" /> | <img src="docs/ios.png" width="240" alt="iOS - Mês atual" /> |
+
 ## Como rodar
 
 ### Pré-requisitos
