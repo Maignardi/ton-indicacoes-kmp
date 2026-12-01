@@ -1,0 +1,402 @@
+[
+  {
+    "id": "ind_001",
+    "name": "Gabrielle V",
+    "product": "T3 Ton Max",
+    "channel": "REFERRAL_LINK",
+    "paymentMethod": "BOLETO",
+    "amount": 310.0,
+    "status": "VALID",
+    "createdAt": "2026-03-12T14:42:10Z"
+  },
+  {
+    "id": "ind_002",
+    "name": "Joca C",
+    "product": "T3 Ton Max",
+    "channel": "REFERRAL_LINK",
+    "paymentMethod": "CARD",
+    "amount": 310.0,
+    "status": "PENDING",
+    "createdAt": "2026-03-12T13:15:33Z"
+  },
+  {
+    "id": "ind_003",
+    "name": "Thay S",
+    "product": "T3 Ton Max",
+    "channel": "REFERRAL_LINK",
+    "paymentMethod": "BOLETO",
+    "amount": 310.0,
+    "status": "PENDING",
+    "createdAt": "2026-03-12T12:05:48Z"
+  },
+  {
+    "id": "ind_004",
+    "name": "Uira S",
+    "product": "T3 Ton Max",
+    "channel": "READY_DELIVERY",
+    "paymentMethod": "CARD",
+    "amount": 310.0,
+    "status": "IN_REVIEW",
+    "createdAt": "2026-03-12T03:20:05Z"
+  },
+  {
+    "id": "ind_005",
+    "name": "Igor C",
+    "product": "T3 Ton Max",
+    "channel": "READY_DELIVERY",
+    "paymentMethod": "BOLETO",
+    "amount": 310.0,
+    "status": "REVERSED",
+    "createdAt": "2026-03-12T01:40:12Z"
+  },
+  {
+    "id": "ind_006",
+    "name": "Maria A",
+    "product": "T3 Ton Max",
+    "channel": "READY_DELIVERY",
+    "paymentMethod": "CARD",
+    "amount": 310.0,
+    "status": "REVERSED",
+    "createdAt": "2026-03-12T00:15:50Z"
+  },
+  {
+    "id": "ind_007",
+    "name": "João B",
+    "product": "T3 Ton Max",
+    "channel": "TON_IN_HAND",
+    "paymentMethod": "BOLETO",
+    "amount": 310.0,
+    "status": "VALID",
+    "createdAt": "2026-03-11T20:32:00Z"
+  },
+  {
+    "id": "ind_008",
+    "name": "Lucas D",
+    "product": "T3 Ton Max",
+    "channel": "TON_IN_HAND",
+    "paymentMethod": "CARD",
+    "amount": 310.0,
+    "status": "INVALID",
+    "createdAt": "2026-03-11T17:08:27Z"
+  },
+  {
+    "id": "ind_009",
+    "name": "Renata P",
+    "product": "T3 Ton Max",
+    "channel": "REFERRAL_LINK",
+    "paymentMethod": "CARD",
+    "amount": 310.0,
+    "status": "PENDING",
+    "createdAt": "2026-03-10T19:21:09Z"
+  },
+  {
+    "id": "ind_010",
+    "name": "Felipe G",
+    "product": "T3 Ton Max",
+    "channel": "READY_DELIVERY",
+    "paymentMethod": "BOLETO",
+    "amount": 310.0,
+    "status": "IN_REVIEW",
+    "createdAt": "2026-03-09T14:47:30Z"
+  },
+  {
+    "id": "ind_011",
+    "name": "Camila R",
+    "product": "T3 Ton Max",
+    "channel": "TON_IN_HAND",
+    "paymentMethod": "CARD",
+    "amount": 310.0,
+    "status": "REVERSED",
+    "createdAt": "2026-03-08T13:40:02Z"
+  },
+  {
+    "id": "ind_012",
+    "name": "Bruno T",
+    "product": "Capital de Giro",
+    "channel": "REFERRAL_LINK",
+    "paymentMethod": "BOLETO",
+    "amount": 2200.0,
+    "status": "VALID",
+    "createdAt": "2026-03-06T22:55:21Z"
+  },
+  {
+    "id": "ind_013",
+    "name": "Larissa N",
+    "product": "T3 Ton Max",
+    "channel": "READY_DELIVERY",
+    "paymentMethod": "CARD",
+    "amount": 310.0,
+    "status": "INVALID",
+    "createdAt": "2026-03-05T18:10:37Z"
+  },
+  {
+    "id": "ind_014",
+    "name": "Diego F",
+    "product": "Maquininha Pro",
+    "channel": "TON_IN_HAND",
+    "paymentMethod": "BOLETO",
+    "amount": 840.0,
+    "status": "VALID",
+    "createdAt": "2026-03-04T13:27:13Z"
+  },
+  {
+    "id": "ind_015",
+    "name": "Patrícia L",
+    "product": "T3 Ton Max",
+    "channel": "REFERRAL_LINK",
+    "paymentMethod": "CARD",
+    "amount": 310.0,
+    "status": "PENDING",
+    "createdAt": "2026-03-03T17:51:36Z"
+  },
+  {
+    "id": "ind_016",
+    "name": "Rafael M",
+    "product": "T3 Ton Max",
+    "channel": "READY_DELIVERY",
+    "paymentMethod": "BOLETO",
+    "amount": 310.0,
+    "status": "IN_REVIEW",
+    "createdAt": "2026-03-03T02:30:44Z"
+  },
+  {
+    "id": "ind_017",
+    "name": "Aline K",
+    "product": "T3 Ton Max",
+    "channel": "TON_IN_HAND",
+    "paymentMethod": "CARD",
+    "amount": 310.0,
+    "status": "REVERSED",
+    "createdAt": "2026-03-02T12:12:18Z"
+  },
+  {
+    "id": "ind_018",
+    "name": "Marcos O",
+    "product": "T3 Ton Max",
+    "channel": "REFERRAL_LINK",
+    "paymentMethod": "BOLETO",
+    "amount": 310.0,
+    "status": "INVALID",
+    "createdAt": "2026-03-01T14:05:52Z"
+  },
+  {
+    "id": "ind_019",
+    "name": "Vanessa Q",
+    "product": "T3 Ton Max",
+    "channel": "REFERRAL_LINK",
+    "paymentMethod": "CARD",
+    "amount": 310.0,
+    "status": "VALID",
+    "createdAt": "2026-03-01T01:30:17Z"
+  },
+  {
+    "id": "ind_020",
+    "name": "Henrique S",
+    "product": "T3 Ton Max",
+    "channel": "READY_DELIVERY",
+    "paymentMethod": "BOLETO",
+    "amount": 310.0,
+    "status": "VALID",
+    "createdAt": "2026-02-27T13:12:08Z"
+  },
+  {
+    "id": "ind_021",
+    "name": "Juliana E",
+    "product": "T3 Ton Max",
+    "channel": "TON_IN_HAND",
+    "paymentMethod": "CARD",
+    "amount": 310.0,
+    "status": "PENDING",
+    "createdAt": "2026-02-26T21:37:41Z"
+  },
+  {
+    "id": "ind_022",
+    "name": "Gustavo A",
+    "product": "T3 Ton Max",
+    "channel": "REFERRAL_LINK",
+    "paymentMethod": "BOLETO",
+    "amount": 310.0,
+    "status": "VALID",
+    "createdAt": "2026-02-25T16:20:15Z"
+  },
+  {
+    "id": "ind_023",
+    "name": "Fernanda B",
+    "product": "T3 Ton Max",
+    "channel": "READY_DELIVERY",
+    "paymentMethod": "CARD",
+    "amount": 310.0,
+    "status": "IN_REVIEW",
+    "createdAt": "2026-02-25T00:50:03Z"
+  },
+  {
+    "id": "ind_024",
+    "name": "Rodrigo C",
+    "product": "Maquininha Pro",
+    "channel": "TON_IN_HAND",
+    "paymentMethod": "BOLETO",
+    "amount": 840.0,
+    "status": "REVERSED",
+    "createdAt": "2026-02-23T12:58:27Z"
+  },
+  {
+    "id": "ind_025",
+    "name": "Beatriz H",
+    "product": "T3 Ton Max",
+    "channel": "REFERRAL_LINK",
+    "paymentMethod": "CARD",
+    "amount": 310.0,
+    "status": "VALID",
+    "createdAt": "2026-02-20T19:40:49Z"
+  },
+  {
+    "id": "ind_026",
+    "name": "Thiago J",
+    "product": "Capital de Giro",
+    "channel": "READY_DELIVERY",
+    "paymentMethod": "BOLETO",
+    "amount": 2200.0,
+    "status": "INVALID",
+    "createdAt": "2026-02-19T14:14:36Z"
+  },
+  {
+    "id": "ind_027",
+    "name": "Natália D",
+    "product": "T3 Ton Max",
+    "channel": "TON_IN_HAND",
+    "paymentMethod": "CARD",
+    "amount": 310.0,
+    "status": "VALID",
+    "createdAt": "2026-02-18T17:26:00Z"
+  },
+  {
+    "id": "ind_028",
+    "name": "Leonardo W",
+    "product": "T3 Ton Max",
+    "channel": "REFERRAL_LINK",
+    "paymentMethod": "BOLETO",
+    "amount": 310.0,
+    "status": "PENDING",
+    "createdAt": "2026-02-17T13:03:22Z"
+  },
+  {
+    "id": "ind_029",
+    "name": "Priscila X",
+    "product": "T3 Ton Max",
+    "channel": "READY_DELIVERY",
+    "paymentMethod": "CARD",
+    "amount": 310.0,
+    "status": "VALID",
+    "createdAt": "2026-02-16T20:48:57Z"
+  },
+  {
+    "id": "ind_030",
+    "name": "André Z",
+    "product": "T3 Ton Max",
+    "channel": "TON_IN_HAND",
+    "paymentMethod": "BOLETO",
+    "amount": 310.0,
+    "status": "REVERSED",
+    "createdAt": "2026-02-13T15:31:14Z"
+  },
+  {
+    "id": "ind_031",
+    "name": "Carolina Y",
+    "product": "T3 Ton Max",
+    "channel": "REFERRAL_LINK",
+    "paymentMethod": "CARD",
+    "amount": 310.0,
+    "status": "VALID",
+    "createdAt": "2026-02-12T12:09:09Z"
+  },
+  {
+    "id": "ind_032",
+    "name": "Vitor N",
+    "product": "T3 Ton Max",
+    "channel": "READY_DELIVERY",
+    "paymentMethod": "BOLETO",
+    "amount": 310.0,
+    "status": "IN_REVIEW",
+    "createdAt": "2026-02-11T18:22:31Z"
+  },
+  {
+    "id": "ind_033",
+    "name": "Elaine F",
+    "product": "T3 Ton Max",
+    "channel": "TON_IN_HAND",
+    "paymentMethod": "CARD",
+    "amount": 310.0,
+    "status": "VALID",
+    "createdAt": "2026-02-10T16:05:44Z"
+  },
+  {
+    "id": "ind_034",
+    "name": "Sérgio L",
+    "product": "T3 Ton Max",
+    "channel": "REFERRAL_LINK",
+    "paymentMethod": "BOLETO",
+    "amount": 310.0,
+    "status": "INVALID",
+    "createdAt": "2026-02-09T13:41:19Z"
+  },
+  {
+    "id": "ind_035",
+    "name": "Tatiane M",
+    "product": "T3 Ton Max",
+    "channel": "READY_DELIVERY",
+    "paymentMethod": "CARD",
+    "amount": 310.0,
+    "status": "VALID",
+    "createdAt": "2026-02-06T19:18:02Z"
+  },
+  {
+    "id": "ind_036",
+    "name": "Caio R",
+    "product": "T3 Ton Max",
+    "channel": "TON_IN_HAND",
+    "paymentMethod": "BOLETO",
+    "amount": 310.0,
+    "status": "PENDING",
+    "createdAt": "2026-02-05T14:57:36Z"
+  },
+  {
+    "id": "ind_037",
+    "name": "Débora S",
+    "product": "T3 Ton Max",
+    "channel": "REFERRAL_LINK",
+    "paymentMethod": "CARD",
+    "amount": 310.0,
+    "status": "VALID",
+    "createdAt": "2026-02-04T12:30:55Z"
+  },
+  {
+    "id": "ind_038",
+    "name": "Marcelo P",
+    "product": "T3 Ton Max",
+    "channel": "READY_DELIVERY",
+    "paymentMethod": "BOLETO",
+    "amount": 310.0,
+    "status": "REVERSED",
+    "createdAt": "2026-02-03T17:44:12Z"
+  },
+  {
+    "id": "ind_039",
+    "name": "Paula G",
+    "product": "T3 Ton Max",
+    "channel": "TON_IN_HAND",
+    "paymentMethod": "CARD",
+    "amount": 310.0,
+    "status": "VALID",
+    "createdAt": "2026-02-02T13:15:27Z"
+  },
+  {
+    "id": "ind_040",
+    "name": "Rogério T",
+    "product": "T3 Ton Max",
+    "channel": "REFERRAL_LINK",
+    "paymentMethod": "BOLETO",
+    "amount": 310.0,
+    "status": "IN_REVIEW",
+    "createdAt": "2026-02-02T11:02:50Z"
+  }
+]
