@@ -51,17 +51,14 @@ class GroupReferralsByDateUseCaseTest {
 
         assertEquals(LocalDate(2026, 3, 12), groups[0].date)
         assertTrue(groups[0].isToday)
-        assertFalse(groups[0].isYesterday)
         assertEquals(listOf("ind_001", "ind_004"), groups[0].items.map { it.id })
 
         assertEquals(LocalDate(2026, 3, 11), groups[1].date)
         assertFalse(groups[1].isToday)
-        assertTrue(groups[1].isYesterday)
         assertEquals(listOf("ind_005", "ind_006", "ind_007"), groups[1].items.map { it.id })
 
         assertEquals(LocalDate(2026, 3, 10), groups[2].date)
         assertFalse(groups[2].isToday)
-        assertFalse(groups[2].isYesterday)
         assertEquals(listOf("ind_009"), groups[2].items.map { it.id })
     }
 

@@ -15,40 +15,33 @@ import kotlinx.datetime.number
 
 private class AndroidLocaleFormatter : LocaleFormatter {
 
+    private val ptBrLocale: Locale = Locale.forLanguageTag("pt-BR")
+
     override fun formatCurrency(amountCents: Long): String {
-        val formatter = NumberFormat.getCurrencyInstance(Locale.getDefault()).apply {
+        val formatter = NumberFormat.getCurrencyInstance(ptBrLocale).apply {
             currency = Currency.getInstance("BRL")
         }
         return formatter.format(BigDecimal.valueOf(amountCents, 2))
+            .replace('\u00A0', ' ')
     }
 
-    override fun formatGroupHeaderDate(
-        date: LocalDate,
-        isToday: Boolean,
-        isYesterday: Boolean,
-    ): String {
-        val locale = Locale.getDefault()
+    override fun formatGroupDate(date: LocalDate): String {
         val calendar = Calendar.getInstance().apply {
             clear()
-            set(date.year, date.month.number - 1, 1)
+            set(date.year, date.month.number - 1, 15)
         }
-        val monthName = SimpleDateFormat("MMMM", locale)
+        val monthName = SimpleDateFormat("MMMM", ptBrLocale)
             .format(calendar.time)
-            .uppercase(locale)
+            .uppercase(ptBrLocale)
 
-        val prefix = if (isToday) {
-            if (locale.language.equals("pt", ignoreCase = true)) "HOJE, " else "TODAY, "
-        } else {
-            ""
-        }
-        return "$prefix${date.day} $monthName ${date.year}"
+        return "${date.day} $monthName ${date.year}"
     }
 
     override fun formatDateTime(instant: Instant, timeZone: TimeZone): String {
         val formatter = DateFormat.getDateTimeInstance(
             DateFormat.MEDIUM,
             DateFormat.SHORT,
-            Locale.getDefault(),
+            ptBrLocale,
         )
         formatter.timeZone = java.util.TimeZone.getTimeZone(timeZone.id)
         return formatter.format(Date(instant.toEpochMilliseconds()))

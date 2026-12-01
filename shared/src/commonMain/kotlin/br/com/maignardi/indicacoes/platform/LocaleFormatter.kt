@@ -6,7 +6,7 @@ import kotlinx.datetime.TimeZone
 
 interface LocaleFormatter {
     fun formatCurrency(amountCents: Long): String
-    fun formatGroupHeaderDate(date: LocalDate, isToday: Boolean, isYesterday: Boolean): String
+    fun formatGroupDate(date: LocalDate): String
     fun formatDateTime(instant: Instant, timeZone: TimeZone): String
 }
 

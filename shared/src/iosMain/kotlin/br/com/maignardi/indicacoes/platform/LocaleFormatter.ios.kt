@@ -16,56 +16,47 @@ import platform.Foundation.NSLocale
 import platform.Foundation.NSNumberFormatter
 import platform.Foundation.NSNumberFormatterCurrencyStyle
 import platform.Foundation.NSTimeZone
-import platform.Foundation.currentLocale
 import platform.Foundation.dateWithTimeIntervalSince1970
-import platform.Foundation.languageCode
 import platform.Foundation.timeZoneWithName
 
 private class IosLocaleFormatter : LocaleFormatter {
+
+    private val ptBrLocale = NSLocale(localeIdentifier = "pt_BR")
 
     override fun formatCurrency(amountCents: Long): String {
         val formatter = NSNumberFormatter().apply {
             numberStyle = NSNumberFormatterCurrencyStyle
             currencyCode = "BRL"
-            locale = NSLocale.currentLocale
+            locale = ptBrLocale
         }
         val decimal = NSDecimalNumber.decimalNumberWithMantissa(
             mantissa = abs(amountCents).toULong(),
             exponent = -2,
             isNegative = amountCents < 0L,
         )
-        return formatter.stringFromNumber(decimal) ?: "R$ ${amountCents / 100.0}"
+        return (formatter.stringFromNumber(decimal) ?: "R$ ${amountCents / 100.0}")
+            .replace('\u00A0', ' ')
     }
 
-    override fun formatGroupHeaderDate(
-        date: LocalDate,
-        isToday: Boolean,
-        isYesterday: Boolean,
-    ): String {
-        val locale = NSLocale.currentLocale
+    override fun formatGroupDate(date: LocalDate): String {
         val components = NSDateComponents().apply {
             year = date.year.toLong()
             month = date.month.number.toLong()
-            day = 1L
+            day = 15L
         }
         val nsDate = NSCalendar.currentCalendar.dateFromComponents(components)
             ?: return "${date.day}/${date.month.number}/${date.year}"
         val monthName = NSDateFormatter().apply {
-            this.locale = locale
+            locale = ptBrLocale
             dateFormat = "MMMM"
         }.stringFromDate(nsDate).uppercase()
 
-        val prefix = if (isToday) {
-            if (locale.languageCode.equals("pt", ignoreCase = true)) "HOJE, " else "TODAY, "
-        } else {
-            ""
-        }
-        return "$prefix${date.day} $monthName ${date.year}"
+        return "${date.day} $monthName ${date.year}"
     }
 
     override fun formatDateTime(instant: Instant, timeZone: TimeZone): String {
         val formatter = NSDateFormatter().apply {
-            locale = NSLocale.currentLocale
+            locale = ptBrLocale
             dateStyle = NSDateFormatterMediumStyle
             timeStyle = NSDateFormatterShortStyle
             NSTimeZone.timeZoneWithName(timeZone.id)?.let { this.timeZone = it }

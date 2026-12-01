@@ -52,6 +52,7 @@ import br.com.maignardi.indicacoes.presentation.referrals.components.StatusFilte
 import br.com.maignardi.indicacoes.presentation.theme.TonColors
 import br.com.maignardi.indicacoes.presentation.theme.TonTheme
 import br.com.maignardi.indicacoes.resources.Res
+import br.com.maignardi.indicacoes.resources.date_header_today
 import br.com.maignardi.indicacoes.resources.referrals_load_error
 import kotlinx.datetime.LocalDate
 import org.jetbrains.compose.resources.stringResource
@@ -206,11 +207,12 @@ fun ReferralsScreen(
                                 key = "header_${group.date}",
                                 contentType = "date_header",
                             ) {
-                                val headerText = localeFormatter.formatGroupHeaderDate(
-                                    date = group.date,
-                                    isToday = group.isToday,
-                                    isYesterday = group.isYesterday,
-                                )
+                                val formattedDate = localeFormatter.formatGroupDate(group.date)
+                                val headerText = if (group.isToday) {
+                                    stringResource(Res.string.date_header_today, formattedDate)
+                                } else {
+                                    formattedDate
+                                }
                                 Text(
                                     text = headerText,
                                     style = dateHeaderStyle,

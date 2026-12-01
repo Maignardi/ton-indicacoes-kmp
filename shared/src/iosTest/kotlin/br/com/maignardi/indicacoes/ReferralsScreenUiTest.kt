@@ -39,11 +39,7 @@ class ReferralsScreenUiTest {
             return "R$ $whole,$cents"
         }
 
-        override fun formatGroupHeaderDate(
-            date: LocalDate,
-            isToday: Boolean,
-            isYesterday: Boolean,
-        ): String = if (isToday) "HOJE, 12 MARÇO 2026" else "11 MARÇO 2026"
+        override fun formatGroupDate(date: LocalDate): String = "12 MARÇO 2026"
 
         override fun formatDateTime(instant: Instant, timeZone: TimeZone): String = "12/03/2026 11:42"
     }
@@ -51,7 +47,6 @@ class ReferralsScreenUiTest {
     private val sampleGroup = ReferralGroup(
         date = LocalDate(2026, 3, 12),
         isToday = true,
-        isYesterday = false,
         items = listOf(
             Referral(
                 id = "ind_001",
@@ -93,6 +88,7 @@ class ReferralsScreenUiTest {
 
         onNodeWithTag("summary_valid_count", useUnmergedTree = true).assertTextEquals("4")
         onNodeWithTag("summary_total_amount", useUnmergedTree = true).assertTextEquals("R$ 3660,00")
+        onNodeWithText("HOJE, 12 MARÇO 2026").assertIsDisplayed()
         onNodeWithTag("referral_item_ind_001").assertIsDisplayed()
 
         onNodeWithTag("toggle_visibility_button").performClick()

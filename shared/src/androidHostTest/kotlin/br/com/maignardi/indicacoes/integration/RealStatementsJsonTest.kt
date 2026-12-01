@@ -84,7 +84,6 @@ class RealStatementsJsonTest {
 
         val march11Group = marchLoaded.groups[1]
         assertEquals(LocalDate(2026, 3, 11), march11Group.date)
-        assertTrue(march11Group.isYesterday)
         assertEquals(
             listOf("Igor C", "Maria A", "João B", "Lucas D"),
             march11Group.items.map { it.name },

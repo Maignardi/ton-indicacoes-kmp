@@ -133,7 +133,6 @@ internal object PreviewFixtures {
         ReferralGroup(
             date = LocalDate(2026, 3, 12),
             isToday = true,
-            isYesterday = false,
             items = listOf(
                 validReferral,
                 pendingReferral,
@@ -144,7 +143,6 @@ internal object PreviewFixtures {
         ReferralGroup(
             date = LocalDate(2026, 3, 11),
             isToday = false,
-            isYesterday = true,
             items = listOf(
                 reversedReferral,
                 reversedCardReferral,

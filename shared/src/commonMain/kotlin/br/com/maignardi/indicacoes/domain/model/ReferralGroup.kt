@@ -5,7 +5,6 @@ import kotlinx.datetime.LocalDate
 data class ReferralGroup(
     val date: LocalDate,
     val isToday: Boolean,
-    val isYesterday: Boolean,
     val items: List<Referral>,
 )
 

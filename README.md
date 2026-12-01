@@ -44,12 +44,13 @@ O código compartilhado fica no módulo `:shared` (`br.com.maignardi.indicacoes`
 - `domain`: Kotlin puro (sem imports `androidx.*`), com modelos (`Referral`, `ReferralFilter`, `ReferralGroup`, `ReferralSummary`), contrato `ReferralRepository` e casos de uso (`FilterReferralsUseCase`, `GroupReferralsByDateUseCase`, `CalculateReferralSummaryUseCase`).
 - `data`: leitura de `statements.json` via Compose Resources (`LocalStatementsDataSource`), mapeamento defensivo em `StatementMapper` e cache em memória em `ReferralRepositoryImpl`.
 - `presentation`: telas em Compose Multiplatform com UDF (`ReferralsViewModel` e `ReferralDetailViewModel`), navegação tipada (`AppNavHost`), mensagens de erro em Compose Resources (`strings.xml`) e acessibilidade (`heading`, `mergeDescendants` e leitura "Valor oculto" quando os valores estão mascarados).
-- `platform`: `expect`/`actual` para `LocaleFormatter`, usando `NumberFormat`/`SimpleDateFormat` no Android e `NSNumberFormatter`/`NSDateFormatter` no iOS.
+- `platform`: `expect`/`actual` para `LocaleFormatter`, usando `NumberFormat`/`SimpleDateFormat` (`pt-BR`) no Android e `NSNumberFormatter`/`NSDateFormatter` (`pt_BR`) no iOS.
 - `di`: injeção de dependências com **Koin** (`appModule`, `AppConfig` e `initKoin`), escolhido por ser o padrão em KMP e integrar direto com `koinViewModel` no Compose Multiplatform. Inicializado em `IndicacoesApplication` no Android e em `MainViewController` no iOS.
 
 ## Principais decisões
 
 - **Centavos em `Long`**: como o JSON traz valores decimais, a conversão `(dto.amount * 100.0).roundToLong()` acontece na entrada (`StatementMapper`). Todas as somas no domínio usam `Long` para evitar erro de ponto flutuante.
+- **Formatação fixa em `pt-BR`**: como os textos da interface estão apenas em português do Brasil, o `LocaleFormatter` formata moeda (`R$ 3.660,00`) e datas (`12 MARÇO 2026`) em `pt-BR` nas duas plataformas (e o prefixo `HOJE, %1$s` vive em `strings.xml`), evitando misturar idiomas em aparelhos configurados em inglês. Com i18n completo no futuro, traduções e `LocaleFormatter` passariam juntos a seguir o locale do dispositivo.
 - **Timezone explícito (`America/Sao_Paulo`) e `AppConfig`**: os timestamps em `statements.json` estão em UTC (`Z`). Converter para o fuso do Brasil antes de extrair a data evita deslocar registros da madrugada UTC para o dia seguinte (caso de `ind_005` e `ind_006` em 11/03 e `ind_019` em 28/02). A data de referência (`2026-03-12`) e o fuso são encapsulados em `AppConfig` no Koin em vez de registrar tipos crus (`LocalDate` / `TimeZone`) no grafo, evitando colisões futuras.
 - **Resumo sincronizado com o filtro**: o card do topo recalcula sempre sobre a lista filtrada atual, somando apenas itens com status `VALID` para mostrar o valor real a receber.
 - **Parser tolerante a dados inválidos**: `StatementMapper.toDomainOrNull` descarta itens malformados ou com enums desconhecidos em vez de quebrar a tela inteira.
